@@ -9,7 +9,7 @@ import { registerAuthDto } from './dto/register-auth.dto';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post()
+  @Post('login')
   login(@Body() loginAuthDto: loginAuthDto) {
     return this.authService.login(loginAuthDto);
   }

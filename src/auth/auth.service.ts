@@ -19,13 +19,17 @@ export class AuthService {
   if(!passwordIsCorrect){
     throw new Error('Invalid password')
   }
+  const userRoles = await this.prismaService.userRoles.findMany({
+    where: {userId: user.id},
+    include: {role: true}
+  })
+  const roleNames = userRoles.map(ur => ur.role.name)
    const token = this.jwtService.sign({id: user.id})
-   const userRoles = await this.prismaService.user.findMany({include: {userRoles: true}})
    return {
     data : user,
+    userRoles: roleNames,
     message: 'User logged in successfully',
     token,
-    userRoles
    };
   
     
@@ -47,16 +51,19 @@ export class AuthService {
       }
     })
     
-    await this.defaultRole(newUser.id)
+   const userRoles=  await this.defaultRole(newUser.id)
     const token = this.jwtService.sign({id: newUser.id})
     const users = {
         id: newUser.id,
         lastname: newUser.lastname,
         firstname: newUser.firstname,
         email: newUser.email
+       
+
     };
     return {
       data : users,
+      userRoles,
       message: 'User registered successfully',
       token
     };
