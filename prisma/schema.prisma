@@ -1,0 +1,96 @@
+
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// documentation des relations entre les models
+// un user a un panier 1<->1 fais 
+// un user peut avoir plusieurs commandes 1<->N fais 
+// un panier a  plusieur cartitems 1<->N  fais 
+// un produit peut etre dans plusieurs cartitems 1<->N fais 
+// un order a plusieurs orderitems 1<->N fais 
+// un produit peut etre dans plusieurs orderitems 1<->N fais 
+// une categorie a plusieurs produits 1<->N fais 
+// un user peut avoir plusieurs roles un role peut avoir plusieur users 1<->N fais 
+model User {
+  id    String     @default(cuid()) @id
+  lastname String
+  firstname String
+  email String  @unique
+  password String
+  cart Cart ?
+  order Order []
+  userRoles UserRoles []
+}
+model Role {
+  id    String     @default(cuid()) @id
+  name String
+  userRoles UserRoles []
+}
+model UserRoles {
+  id    String     @default(cuid()) @id
+  userId String 
+  user User @relation(fields: [userId], references: [id])
+  roleId String 
+  role Role @relation(fields: [roleId], references: [id])
+}
+
+model Product {
+id    String     @default(cuid()) @id
+ name String 
+ description String
+ price Float
+ stock Int
+ imageUrl String
+
+ categoryId String 
+ category Category @relation(fields: [categoryId], references: [id])
+
+ orderItems OrderItem []
+
+ cartItems CartItem []
+
+ 
+}
+model Category {
+  id    String     @default(cuid()) @id
+  name String 
+  products Product []
+}
+model Cart {
+  id    String     @default(cuid()) @id
+  cartItems CartItem []
+  userId String @unique 
+  user  User @relation(fields: [userId], references: [id])
+}
+model Order {
+  id    String     @default(cuid()) @id
+  total Float
+  status String
+  orderItems OrderItem []
+  userId String @unique 
+  user  User @relation(fields: [userId], references: [id])
+}
+model OrderItem {
+  id    String     @default(cuid()) @id
+  productId String 
+  product Product @relation(fields: [productId], references: [id])
+  orderId String 
+  order Order @relation(fields: [orderId], references: [id])
+}
+model CartItem {
+  id    String     @default(cuid()) @id
+  productId String 
+  product Product @relation(fields: [productId], references: [id])
+  cartId String 
+  cart Cart @relation(fields: [cartId], references: [id])
+}
+
+  
