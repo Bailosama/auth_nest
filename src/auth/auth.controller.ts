@@ -3,6 +3,7 @@ import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { loginAuthDto } from './dto/login-auth.dto';
+import { registerAuthDto } from './dto/register-auth.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -11,6 +12,10 @@ export class AuthController {
   @Post()
   login(@Body() loginAuthDto: loginAuthDto) {
     return this.authService.login(loginAuthDto);
+  }
+  @Post('register')
+  register(@Body() registerAuthDto: registerAuthDto) {
+    return this.authService.register(registerAuthDto);
   }
 
   @Get()

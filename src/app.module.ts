@@ -10,9 +10,10 @@ import { CartModule } from './cart/cart.module';
 import { CartItemModule } from './cart-item/cart-item.module';
 import { OrderModule } from './order/order.module';
 import { OrderItemModule } from './order-item/order-item.module';
+import { RoleModule } from './role/role.module';
 
 @Module({
-  imports: [AuthModule, UserModule, PrismaModule, ProductModule, CategoryModule, CartModule, CartItemModule, OrderModule, OrderItemModule],
+  imports: [AuthModule, UserModule, PrismaModule, ProductModule, CategoryModule, CartModule, CartItemModule, OrderModule, OrderItemModule, RoleModule],
   controllers: [AppController],
   providers: [AppService],
 })
